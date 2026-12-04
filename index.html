@@ -16,6 +16,34 @@
 <!-- End www.Cursors-4U.com Code -->
 </head>
 
+<script>
+  const dialog = document.getElementById('preview');
+  const frame = document.getElementById('preview-frame');
+  const title = document.getElementById('preview-title');
+  const openLink = document.getElementById('preview-open');
+
+  document.querySelectorAll('a[data-preview]').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const url = link.href;
+      frame.src = url;
+      openLink.href = url;
+      title.textContent = new URL(url).hostname + '.exe';
+      dialog.showModal();
+    });
+  });
+
+  function closePreview() {
+    dialog.close();
+    frame.src = 'about:blank';
+  }
+
+  document.getElementById('preview-close').addEventListener('click', closePreview);
+  // close when clicking the dark area outside the window
+  dialog.addEventListener('click', e => { if (e.target === dialog) closePreview(); });
+  dialog.addEventListener('close', () => { frame.src = 'about:blank'; });
+</script>
+
 <!-- "show-slots" draws a faint dashed box where drawings go. Delete the class once your drawings are in. -->
 <body class="show-slots">
 
@@ -348,7 +376,10 @@
                   <li>Developed home page art spread</li>
                 </ul>
                 <ul class="tags"><li>JavaScript</li><li>Node.js</li></ul>
-                <div class="card__links"><a href="https://jumbocode.org/projects/artists-for-humanity">project summary →</a><a href="https://github.com/JumboCode/artists-for-humanity">code →</a></div>
+                <div class="card__links">
+                  <a href="https://jumbocode.org/projects/artists-for-humanity" data-preview>project summary →</a>
+                  <a href="https://github.com/JumboCode/artists-for-humanity" target="_blank" rel="noopener">code →</a>
+                </div>
               </div>
             </article>
 
@@ -399,6 +430,19 @@
               </div>
             </article>
           </div>
+
+          <dialog class="preview win" id="preview">
+            <div class="win__bar">
+              <span id="preview-title">loading...</span>
+              <span class="win__btns">
+                <a id="preview-open" href="#" target="_blank" rel="noopener">↗</a>
+                <button type="button" id="preview-close" aria-label="Close">×</button>
+              </span>
+            </div>
+            <div class="win__body preview__body">
+              <iframe id="preview-frame" title="Site preview" loading="lazy"></iframe>
+            </div>
+          </dialog>
         </div>
       </section>
 
