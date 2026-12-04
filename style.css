@@ -925,7 +925,7 @@ main {
   transition: transform 0.2s cubic-bezier(.3, 1.6, .5, 1), box-shadow 0.2s ease;
 }
 .b88:nth-child(2) { --face-from: var(--olive-light); --face-to: var(--olive-dark); }
-.b88:nth-child(3) { --face-from: var(--bevel-hi); --face-to: var(--blue) }
+.b88:nth-child(3) { --face-from: var(--body); --face-to: var(--blue) }
 
 .b88__icon {
   display: grid;
