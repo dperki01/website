@@ -261,13 +261,6 @@ ul { list-style: none; }
 .badge:nth-child(6) { background: var(--grey); color: var(--olive-light); }
 
 .course-list {
-  
-  font-family: var(--font-pixel);
-  font-size: 0.62rem;
-  text-transform: uppercase;
-  color: #fff;
-  background: linear-gradient(var(--blue), var(--ink));
-  border: 1px solid #000;
   list-style: none;
   margin: 0;
   padding: 0;
