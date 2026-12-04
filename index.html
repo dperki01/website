@@ -17,31 +17,30 @@
 </head>
 
 <script>
+document.addEventListener('DOMContentLoaded', () => {
   const dialog = document.getElementById('preview');
+  if (!dialog) { console.error('Preview popup not found: is the <dialog id="preview"> on the page?'); return; }
+
   const frame = document.getElementById('preview-frame');
   const title = document.getElementById('preview-title');
   const openLink = document.getElementById('preview-open');
 
-  document.querySelectorAll('a[data-preview]').forEach(link => {
-    link.addEventListener('click', e => {
-      e.preventDefault();
-      const url = link.href;
-      frame.src = url;
-      openLink.href = url;
-      title.textContent = new URL(url).hostname + '.exe';
-      dialog.showModal();
-    });
+  // catches clicks on ANY link with data-preview, even ones added later
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a[data-preview]');
+    if (!link) return;
+    e.preventDefault();
+    frame.src = link.href;
+    openLink.href = link.href;
+    title.textContent = new URL(link.href).hostname + '.exe';
+    dialog.showModal();
   });
 
-  function closePreview() {
-    dialog.close();
-    frame.src = 'about:blank';
-  }
-
+  function closePreview() { dialog.close(); }
   document.getElementById('preview-close').addEventListener('click', closePreview);
-  // close when clicking the dark area outside the window
   dialog.addEventListener('click', e => { if (e.target === dialog) closePreview(); });
   dialog.addEventListener('close', () => { frame.src = 'about:blank'; });
+});
 </script>
 
 <!-- "show-slots" draws a faint dashed box where drawings go. Delete the class once your drawings are in. -->
