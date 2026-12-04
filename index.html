@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const frame = document.getElementById('preview-frame');
   const title = document.getElementById('preview-title');
   const openLink = document.getElementById('preview-open');
-  const isPhone = window.matchMedia('(max-width: 700px)').matches;
+  //const isPhone = window.matchMedia('(max-width: 700px)').matches;
 
   document.addEventListener('click', e => {
     const link = e.target.closest('a[data-preview]');
@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
 
     // phones: just open the PDF in a new tab
-    if (isPhone) { window.open(link.href, '_blank'); return; }
+    //if (isPhone) { window.open(link.href, '_blank'); return; }
 
     const fileName = decodeURIComponent(link.href.split('/').pop());
     frame.src = link.href + '#toolbar=0&navpanes=0&view=FitH';
@@ -413,7 +413,7 @@ document.addEventListener('DOMContentLoaded', () => {
                   <li>Class: War and Cultural Memory in the Middle East</li>
                 </ul>
                 <ul class="tags"><li>Presentation</li><li>Research Paper</li><li>SWANA</li><li>Art and conlict</li><li>Cultural memory</li></ul>
-                <div class="card__links"><a href="projects/ARB157/leb-civ-war-pres.pdf">presentation →</a><a href="projects/ARB157/leb-civ-war-paper.pdf">paper →</a></div>
+                <div class="card__links"><a href="/projects/ARB157/leb-civ-war-pres.pdf">presentation →</a><a href="projects/ARB157/leb-civ-war-paper.pdf">paper →</a></div>
               </div>
             </article>
 
@@ -427,7 +427,7 @@ document.addEventListener('DOMContentLoaded', () => {
                   <li>Class: Perception</li>
                 </ul>
                 <ul class="tags"><li>Presentation</li><li>Final Project</li><li>Perception</li><li>OCD</li></ul>
-                <div class="card__links"><a href="projects/PSY27/sensory.pdf">see it →</a></div>
+                <div class="card__links"><a href="/projects/PSY27/sensory.pdf">see it →</a></div>
               </div>
             </article>
           </div>
