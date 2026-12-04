@@ -16,33 +16,6 @@
 <!-- End www.Cursors-4U.com Code -->
 </head>
 
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-  const dialog = document.getElementById('preview');
-  if (!dialog) { console.error('Preview popup not found: is the <dialog id="preview"> on the page?'); return; }
-
-  const frame = document.getElementById('preview-frame');
-  const title = document.getElementById('preview-title');
-  const openLink = document.getElementById('preview-open');
-
-  // catches clicks on ANY link with data-preview, even ones added later
-  document.addEventListener('click', e => {
-    const link = e.target.closest('a[data-preview]');
-    if (!link) return;
-    e.preventDefault();
-    frame.src = link.href;
-    openLink.href = link.href;
-    title.textContent = new URL(link.href).hostname + '.exe';
-    dialog.showModal();
-  });
-
-  function closePreview() { dialog.close(); }
-  document.getElementById('preview-close').addEventListener('click', closePreview);
-  dialog.addEventListener('click', e => { if (e.target === dialog) closePreview(); });
-  dialog.addEventListener('close', () => { frame.src = 'about:blank'; });
-});
-</script>
-
 <!-- "show-slots" draws a faint dashed box where drawings go. Delete the class once your drawings are in. -->
 <body class="show-slots">
 
@@ -375,10 +348,7 @@ document.addEventListener('DOMContentLoaded', () => {
                   <li>Developed home page art spread</li>
                 </ul>
                 <ul class="tags"><li>JavaScript</li><li>Node.js</li></ul>
-                <div class="card__links">
-                  <a href="https://jumbocode.org/projects/artists-for-humanity" data-preview>project summary →</a>
-                  <a href="https://github.com/JumboCode/artists-for-humanity" target="_blank" rel="noopener">code →</a>
-                </div>
+                <div class="card__links"><a href="https://jumbocode.org/projects/artists-for-humanity">project summary →</a><a href="https://github.com/JumboCode/artists-for-humanity">code →</a></div>
               </div>
             </article>
 
@@ -393,7 +363,7 @@ document.addEventListener('DOMContentLoaded', () => {
                   <li>Worked with NeonDB and Vercel blobs</li>
                 </ul>
                 <ul class="tags"><li>JavaScript</li><li>Node.js</li></ul>
-                <div class="card__links"><a href="https://www.lgbtqseniorhousing.org/history-full#timeline" data-preview>live site →</a><a href="https://github.com/JumboCode/lgbtq-senior-housing">code →</a></div>
+                <div class="card__links"><a href="https://www.lgbtqseniorhousing.org/history-full#timeline">live site →</a><a href="https://github.com/JumboCode/lgbtq-senior-housing">code →</a></div>
               </div>
             </article>
           </div>
@@ -429,19 +399,6 @@ document.addEventListener('DOMContentLoaded', () => {
               </div>
             </article>
           </div>
-
-          <dialog class="preview win" id="preview">
-            <div class="win__bar">
-              <span id="preview-title">loading...</span>
-              <span class="win__btns">
-                <a id="preview-open" href="#" target="_blank" rel="noopener">↗</a>
-                <button type="button" id="preview-close" aria-label="Close">×</button>
-              </span>
-            </div>
-            <div class="win__body preview__body">
-              <iframe id="preview-frame" title="Site preview" loading="lazy"></iframe>
-            </div>
-          </dialog>
         </div>
       </section>
 
