@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const frame = document.getElementById('preview-frame');
   const title = document.getElementById('preview-title');
   const openLink = document.getElementById('preview-open');
-  const isPhone = window.matchMedia('(max-width: 700px), (pointer: coarse)').matches;
+  const isPhone = window.matchMedia('(max-width: 700px)').matches;
 
   document.addEventListener('click', e => {
     const link = e.target.closest('a[data-preview]');
