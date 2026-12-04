@@ -16,6 +16,38 @@
 <!-- End www.Cursors-4U.com Code -->
 </head>
 
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const dialog = document.getElementById('preview');
+  if (!dialog) { console.error('Preview popup not found: is the <dialog id="preview"> on the page?'); return; }
+
+  const frame = document.getElementById('preview-frame');
+  const title = document.getElementById('preview-title');
+  const openLink = document.getElementById('preview-open');
+  const isPhone = window.matchMedia('(max-width: 700px), (pointer: coarse)').matches;
+
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a[data-preview]');
+    if (!link) return;
+    e.preventDefault();
+
+    // phones: just open the PDF in a new tab
+    if (isPhone) { window.open(link.href, '_blank'); return; }
+
+    const fileName = decodeURIComponent(link.href.split('/').pop());
+    frame.src = link.href + '#toolbar=0&navpanes=0&view=FitH';
+    openLink.href = link.href;
+    title.textContent = fileName;
+    dialog.showModal();
+  });
+
+  function closePreview() { dialog.close(); }
+  document.getElementById('preview-close').addEventListener('click', closePreview);
+  dialog.addEventListener('click', e => { if (e.target === dialog) closePreview(); });
+  dialog.addEventListener('close', () => { frame.src = 'about:blank'; });
+});
+</script>
+
 <!-- "show-slots" draws a faint dashed box where drawings go. Delete the class once your drawings are in. -->
 <body class="show-slots">
 
@@ -362,8 +394,8 @@
                   <li>Developed timeline page</li>
                   <li>Worked with NeonDB and Vercel blobs</li>
                 </ul>
-                <ul class="tags"><li>JavaScript</li><li>Node.js</li></ul>
-                <div class="card__links"><a href="https://www.lgbtqseniorhousing.org/history-full#timeline">live site →</a><a href="https://github.com/JumboCode/lgbtq-senior-housing">code →</a></div>
+                <ul class="tags"><li>Neon</li><li>CSS</li><li>Clerk</li><li>Next.js</li><li>React</li></ul>
+                <div class="card__links"><a href="https://jumbocode.org/projects/lgbtq-senior-housing">project summary →</a><a href="https://github.com/JumboCode/lgbtq-senior-housing">code →</a></div>
               </div>
             </article>
           </div>
@@ -381,7 +413,7 @@
                   <li>Class: War and Cultural Memory in the Middle East</li>
                 </ul>
                 <ul class="tags"><li>Presentation</li><li>Research Paper</li><li>SWANA</li><li>Art and conlict</li><li>Cultural memory</li></ul>
-                <div class="card__links"><a href="#">see it →</a></div>
+                <div class="card__links"><a href="projects/ARB157/leb-civ-war-pres.pdf">presentation →</a><a href="projects/ARB157/leb-civ-war-paper.pdf">paper →</a></div>
               </div>
             </article>
 
@@ -395,12 +427,25 @@
                   <li>Class: Perception</li>
                 </ul>
                 <ul class="tags"><li>Presentation</li><li>Final Project</li><li>Perception</li><li>OCD</li></ul>
-                <div class="card__links"><a href="#">see it →</a></div>
+                <div class="card__links"><a href="projects/PSY27/sensory.pdf">see it →</a></div>
               </div>
             </article>
           </div>
         </div>
       </section>
+
+      <dialog class="preview win" id="preview">
+        <div class="win__bar">
+          <span id="preview-title">loading...</span>
+          <span class="win__btns">
+            <a id="preview-open" href="#" target="_blank" rel="noopener">↗</a>
+            <button type="button" id="preview-close" aria-label="Close">×</button>
+          </span>
+        </div>
+        <div class="win__body preview__body">
+          <iframe id="preview-frame" title="Site preview" loading="lazy"></iframe>
+        </div>
+      </dialog>
 
       <!-- ============ CONTACT ============ -->
       <section id="contact" class="contact">
