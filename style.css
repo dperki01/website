@@ -260,6 +260,21 @@ ul { list-style: none; }
 .badge:nth-child(5) { background: linear-gradient(var(--blue-soft), var(--blue)); }
 .badge:nth-child(6) { background: var(--grey); color: var(--olive-light); }
 
+.course-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.course-list li::before {
+  content: "› ";
+  opacity: 0.6;
+}
+
+/* hide the course boxes when the sidebar isn't a sidebar */
+@media (max-width: 900px) {
+  .side-courses { display: none; }
+}
+
 /* ===========================================
    MAIN + SHARED PIECES
    =========================================== */
