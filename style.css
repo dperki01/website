@@ -926,7 +926,7 @@ main {
 }
 .b88:nth-child(2) { --face-from: var(--olive-light); --face-to: var(--olive-dark); }
 .b88:nth-child(3) { --face-from: var(--blue-soft); --face-to: var(--ink) }
-.b88:nth-child(4) { --face-from: var(--bevel-high); --face-to: var(--blue) }
+.b88:nth-child(4) { --face-from: var(--bevel-hi); --face-to: var(--blue) }
 
 .b88__icon {
   display: grid;
