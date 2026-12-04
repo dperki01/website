@@ -262,6 +262,8 @@ ul { list-style: none; }
 
 .course-list {
   list-style: none;
+    font-size: 0.62rem;
+
   margin: 0;
   padding: 0;
 }
